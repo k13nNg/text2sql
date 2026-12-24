@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" width="900" height="540">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .math { font-family: 'STIX Two Math', 'Cambria Math', 'Times New Roman', Georgia, serif; }
+      .math-it { font-family: 'STIX Two Math', 'Cambria Math', 'Times New Roman', Georgia, serif; font-style: italic; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <!-- Clean white card background -->
+  <rect x="4" y="4" width="892" height="532" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Title -->
+  <text x="450" y="34" text-anchor="middle" class="sans" font-size="16" font-weight="700" fill="#0f172a">
+    LoRA: Low-Rank Adaptation (Hu et al., 2021)
+  </text>
+
+  <!-- Output Bar -->
+  <rect x="180" y="50" width="540" height="50" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="208" y="80" class="sans" font-size="13" font-weight="700" fill="#047857">Output</text>
+
+  <!-- LaTeX-style Output Equation: h = W_0 x + (alpha / r) B A x  in R^d -->
+  <text x="412" y="81" text-anchor="end" class="math" font-size="18" fill="#065f46">
+    <tspan class="math-it" font-weight="600">h</tspan>
+    <tspan> = </tspan>
+    <tspan class="math-it" font-weight="600">W</tspan><tspan dy="4" font-size="12">0</tspan><tspan dy="-4" class="math-it">x</tspan>
+    <tspan> + </tspan>
+  </text>
+  <!-- Stacked fraction alpha / r -->
+  <text x="428" y="70" text-anchor="middle" class="math-it" font-size="15" font-weight="600" fill="#065f46">α</text>
+  <line x1="418" y1="75" x2="438" y2="75" stroke="#065f46" stroke-width="1.4"/>
+  <text x="428" y="90" text-anchor="middle" class="math-it" font-size="15" font-weight="600" fill="#065f46">r</text>
+  <!-- BAx in R^d -->
+  <text x="444" y="81" text-anchor="start" class="math" font-size="18" fill="#065f46">
+    <tspan class="math-it" font-weight="600">BAx</tspan>
+    <tspan dx="12">∈ ℝ</tspan><tspan dy="-6" font-size="12" class="math-it">d</tspan>
+  </text>
+
+  <!-- Arrow from + to Output -->
+  <line x1="450" y1="126" x2="450" y2="103" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Addition Node (+) -->
+  <circle cx="450" cy="144" r="18" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="450" y="151" text-anchor="middle" class="math" font-size="22" font-weight="700" fill="#0f172a">+</text>
+
+  <!-- Left Branch Arrow: W0 -> + -->
+  <path d="M 255 202 L 255 144 L 429 144" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Right Branch Arrow: B -> + -->
+  <path d="M 615 212 L 615 144 L 471 144" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Scaling Pill (x alpha / r) cleanly on horizontal segment -->
+  <rect x="515" y="124" width="66" height="40" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="530" y="149" text-anchor="middle" class="math" font-size="15" font-weight="700" fill="#92400e">×</text>
+  <text x="556" y="139" text-anchor="middle" class="math-it" font-size="14" font-weight="700" fill="#92400e">α</text>
+  <line x1="546" y1="144" x2="566" y2="144" stroke="#92400e" stroke-width="1.3"/>
+  <text x="556" y="158" text-anchor="middle" class="math-it" font-size="14" font-weight="700" fill="#92400e">r</text>
+
+  <!-- Left Branch: Frozen Pretrained Weights W0 -->
+  <rect x="125" y="202" width="260" height="178" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="255" y="248" text-anchor="middle" class="sans" font-size="14.5" font-weight="700" fill="#1e3a8a">
+    Pretrained Weights
+  </text>
+  <text x="255" y="290" text-anchor="middle" class="math" font-size="20" fill="#1e3a8a">
+    <tspan class="math-it" font-weight="700">W</tspan><tspan dy="5" font-size="13">0</tspan><tspan dy="-5"> ∈ ℝ</tspan><tspan dy="-7" font-size="13" class="math-it">d × k</tspan>
+  </text>
+  <rect x="172" y="318" width="166" height="28" rx="14" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.2"/>
+  <text x="255" y="336" text-anchor="middle" class="sans" font-size="12" font-weight="600" fill="#1d4ed8">
+    Frozen (no gradients)
+  </text>
+
+  <!-- Right Branch Dashed Container: Trainable Adapters -->
+  <rect x="465" y="182" width="400" height="214" rx="12" fill="#fffbeb" fill-opacity="0.55" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <!-- Label pill straddling top-right border (zero overlap with B) -->
+  <rect x="688" y="170" width="164" height="24" rx="12" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="770" y="186" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#b45309">
+    Trainable Adapters (fp32)
+  </text>
+
+  <!-- Upper Trapezoid: B (d x r) -->
+  <polygon points="583,278 647,278 710,212 520,212" fill="#ffedd5" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+  <text x="615" y="247" text-anchor="middle" class="math" font-size="17" fill="#9a3412">
+    <tspan class="math-it" font-weight="700">B</tspan><tspan> ∈ ℝ</tspan><tspan dy="-6" font-size="11.5" class="math-it">d × r</tspan>
+  </text>
+
+  <!-- Init annotation for B (cleanly outside trapezoid) -->
+  <text x="732" y="242" class="math" font-size="14.5" font-weight="600" fill="#9a3412">
+    <tspan class="math-it">B</tspan><tspan> = 0</tspan>
+  </text>
+  <text x="732" y="259" class="sans" font-size="11" font-weight="500" fill="#b45309">Zero Init</text>
+
+  <!-- Bottleneck Arrow & Rank Pill -->
+  <line x1="615" y1="312" x2="615" y2="281" stroke="#ea580c" stroke-width="2" marker-end="url(#arrow-orange)"/>
+  <rect x="670" y="282" width="170" height="26" rx="6" fill="#ffffff" stroke="#fdba74" stroke-width="1.2"/>
+  <text x="755" y="300" text-anchor="middle" class="math" font-size="14" fill="#c2410c">
+    <tspan class="math-it" font-weight="700">r</tspan><tspan> ≪ min(</tspan><tspan class="math-it">d</tspan><tspan>, </tspan><tspan class="math-it">k</tspan><tspan>)</tspan>
+  </text>
+
+  <!-- Lower Trapezoid: A (r x k) -->
+  <polygon points="520,382 710,382 647,312 583,312" fill="#ffedd5" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>
+  <text x="615" y="362" text-anchor="middle" class="math" font-size="17" fill="#9a3412">
+    <tspan class="math-it" font-weight="700">A</tspan><tspan> ∈ ℝ</tspan><tspan dy="-6" font-size="11.5" class="math-it">r × k</tspan>
+  </text>
+
+  <!-- Init annotation for A (cleanly outside trapezoid) -->
+  <text x="732" y="352" class="math" font-size="14" font-weight="600" fill="#9a3412">
+    <tspan class="math-it">A</tspan><tspan> ~ 𝒩(0, 1/√</tspan><tspan class="math-it">k</tspan><tspan>)</tspan>
+  </text>
+  <text x="732" y="369" class="sans" font-size="11" font-weight="500" fill="#b45309">Gaussian Init</text>
+
+  <!-- Input Branching Arrows -->
+  <line x1="450" y1="450" x2="450" y2="422" stroke="#334155" stroke-width="2"/>
+  <path d="M 450 422 L 255 422 L 255 383" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M 450 422 L 615 422 L 615 383" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Dropout Pill (cleanly to the right of right branch) -->
+  <rect x="634" y="409" width="96" height="24" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="682" y="425" text-anchor="middle" class="math" font-size="12.5" fill="#334155">
+    <tspan>dropout(</tspan><tspan class="math-it">x</tspan><tspan>)</tspan>
+  </text>
+
+  <!-- Input Bar -->
+  <rect x="180" y="450" width="540" height="44" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="450" y="478" text-anchor="middle" class="math" font-size="17" fill="#1e293b">
+    <tspan class="sans" font-size="13.5" font-weight="700" fill="#475569">Input</tspan>
+    <tspan dx="12" class="math-it" font-weight="700">x</tspan>
+    <tspan> ∈ ℝ</tspan><tspan dy="-6" font-size="12" class="math-it">k</tspan>
+  </text>
+
+  <!-- Footer -->
+  <text x="450" y="519" text-anchor="middle" class="sans" font-size="12" fill="#475569">
+    <tspan>After training, </tspan>
+    <tspan font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#334155">merge_lora()</tspan>
+    <tspan> folds </tspan>
+    <tspan class="math" font-size="13.5" fill="#1e293b">(</tspan><tspan class="math-it" font-size="13.5" fill="#1e293b">α</tspan><tspan class="math" font-size="13.5" fill="#1e293b">/</tspan><tspan class="math-it" font-size="13.5" fill="#1e293b">r</tspan><tspan class="math" font-size="13.5" fill="#1e293b">) </tspan><tspan class="math-it" font-size="13.5" font-weight="600" fill="#1e293b">BA</tspan>
+    <tspan> into </tspan>
+    <tspan class="math-it" font-size="13.5" font-weight="600" fill="#1e293b">W</tspan><tspan class="math" dy="3.5" font-size="9.5" fill="#1e293b">0</tspan><tspan dy="-3.5"> in-place for zero extra inference latency.</tspan>
+  </text>
+</svg>
