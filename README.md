@@ -87,7 +87,7 @@ AI coding tools were used to accelerate boilerplate and scaffolding in `dataset.
 
 - Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. *LoRA: Low-Rank Adaptation of Large Language Models*. ICLR 2022. [arXiv:2106.09685](https://arxiv.org/abs/2106.09685).
 
-<!-- ```bibtex
+```bibtex
 @inproceedings{hu2022lora,
   title     = {LoRA: Low-Rank Adaptation of Large Language Models},
   author    = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
@@ -95,4 +95,4 @@ AI coding tools were used to accelerate boilerplate and scaffolding in `dataset.
   year      = {2022},
   url       = {https://arxiv.org/abs/2106.09685}
 }
-``` -->
+```
